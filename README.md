@@ -9,9 +9,8 @@
 
 [한국어](README.ko.md)
 
-A Flutter Windows desktop app for compositing selected regions of two images.
-The app runs its bundled Python/Pillow engine locally. No Python installation,
-server, AI model or API key is needed for the installed version.
+A Flutter Windows desktop app **designed for creating game sprite images with Stable Diffusion**, letting you composite selected regions of two generated images.
+The app itself runs its bundled Python/Pillow engine locally — no Python installation, server, bundled AI model, or API key is needed for the installed version.
 
 ## Download
 
