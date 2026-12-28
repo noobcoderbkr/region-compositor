@@ -10,7 +10,7 @@ server, AI model or API key is needed for the installed version.
 
 ## Download
 
-[Download the Windows installer from the latest release](https://github.com/noobcoderbkr/Diffusion-sprit-clean/releases/latest).
+[Download the Windows installer from the latest release](https://github.com/noobcoderbkr/region-compositor/releases/latest).
 Run the Setup EXE to install the app and its engine. A portable ZIP is also available.
 
 ## Features
