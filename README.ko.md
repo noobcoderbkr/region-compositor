@@ -10,7 +10,7 @@ Python/Pillow 합성 엔진은 앱에 포함된 로컬 프로세스로 실행합
 
 ## 다운로드
 
-[최신 릴리스에서 Windows 설치용 EXE 다운로드](https://github.com/noobcoderbkr/Diffusion-sprit-clean/releases/latest)
+[최신 릴리스에서 Windows 설치용 EXE 다운로드](https://github.com/noobcoderbkr/region-compositor/releases/latest)
 
 Setup EXE 하나를 실행하면 앱과 엔진을 함께 설치합니다. 휴대용 ZIP도 제공합니다.
 
