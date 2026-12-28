@@ -2,6 +2,11 @@
 
 <img src="docs/images/region-compositor-wordmark.png" alt="RegionCompositor" width="360">
 
+[![Latest Release](https://img.shields.io/github/v/release/noobcoderbkr/region-compositor?style=flat-square)](https://github.com/noobcoderbkr/region-compositor/releases/latest)
+[![Flutter Windows CI](https://img.shields.io/github/actions/workflow/status/noobcoderbkr/region-compositor/flutter-windows.yml?branch=main&label=Windows%20CI&style=flat-square)](https://github.com/noobcoderbkr/region-compositor/actions/workflows/flutter-windows.yml)
+![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=flat-square)
+![Stack](https://img.shields.io/badge/stack-Flutter%20%7C%20Python%2FPillow-02569B?style=flat-square)
+
 [English](README.md)
 
 Flutter Windows 데스크톱 이미지 영역 합성 앱입니다.
@@ -12,7 +17,23 @@ Python/Pillow 합성 엔진은 앱에 포함된 로컬 프로세스로 실행합
 
 [최신 릴리스에서 Windows 설치용 EXE 다운로드](https://github.com/noobcoderbkr/region-compositor/releases/latest)
 
-Setup EXE 하나를 실행하면 앱과 엔진을 함께 설치합니다. 휴대용 ZIP도 제공합니다.
+Setup EXE 하나를 실행하면 앱과 엔진을 함께 설치합니다. 휴대용 ZIP과 `SHA256SUMS.txt` 체크섬도 함께 제공합니다.
+
+## 아키텍처
+
+```mermaid
+flowchart LR
+    UI["Flutter Desktop UI (Dart)"] -->|stdio JSON| W["Local Python/Pillow Worker"]
+    W --> C["128 MiB Decoded Pixel Cache"]
+    C -->|Preview PNG| UI
+    W -->|캐시 우회 · 원본 직접 로드| E["Full-Resolution PNG Export"]
+```
+
+## 엔지니어링 하이라이트
+
+- **4K 반복 미리보기 최적화 (`v0.2.2`)**: 128 MiB 디코딩 픽셀 캐시, 경량 무손실 미리보기 PNG 압축, 불필요한 베이스 이미지 복사 제거로 **3840 × 2160 PNG 2장 기준** 반복 미리보기 10회 중앙값을 **609.3 ms → 221.1 ms (약 2.76× 단축)** 했습니다. *(미리보기 PNG 크기: 1.56 MB → 3.13 MB, Flutter 화면 표시 시간 제외.)*
+- **픽셀 단위 회귀 검증**: 기존 **27개 픽셀 기준값**을 모두 유지했고, 워밍업 포함 11프레임이 동일 픽셀로 디코딩됨을 확인했습니다. 입력 파일 교체 감지·캐시 축출·내보내기 캐시 우회 테스트도 포함합니다.
+- **오프라인 단일 패키징**: Python 런타임과 DLL을 Setup EXE 및 휴대용 ZIP에 내장하고 `SHA256SUMS.txt`를 제공합니다.
 
 ## 기능
 
@@ -35,7 +56,7 @@ Windows x64, Flutter 3.47.8, Python 3.13, Visual Studio C++ 빌드 도구가 필
 실행 스크립트가 프로젝트 전용 Python 환경을 준비하고 Flutter를 시작합니다.
 빌드는 테스트를 실행하고 Python 엔진을 Windows 앱과 함께 패키징합니다.
 [실행·빌드·설치 안내](docs/FLUTTER_WINDOWS.md),
-[검증 결과](docs/FLUTTER_VALIDATION.md), [로고 기록](docs/BRANDING.md)를 참고하세요.
+[검증 결과](docs/FLUTTER_VALIDATION.md), [변경 이력](CHANGELOG.md), [로고 기록](docs/BRANDING.md)을 참고하세요.
 
 ## 구성
 
