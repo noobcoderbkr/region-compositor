@@ -9,9 +9,8 @@
 
 [English](README.md)
 
-Flutter Windows 데스크톱 이미지 영역 합성 앱입니다.
-Python/Pillow 합성 엔진은 앱에 포함된 로컬 프로세스로 실행합니다.
-설치판은 별도 Python 설치, 서버, AI 모델, API 키가 필요하지 않습니다.
+**Stable Diffusion으로 게임 스프라이트 이미지를 제작하기 위한 도구로 설계된** Flutter Windows 데스크톱 이미지 영역 합성 앱입니다.
+생성된 두 이미지의 원하는 영역을 로컬 Python/Pillow 합성 엔진으로 자연스럽게 합성할 수 있으며, 설치판은 별도 Python 설치, 서버, 내장 AI 모델, API 키가 필요하지 않습니다.
 
 ## 다운로드
 
